@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向 IC 设计工程师与芯片架构师的专题目录和学习笔记。">
+  <title>NewICer · IC 工程知识库</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳转到内容</a>
+  <header class="bar">
+    <a class="brand" href="#home" aria-label="NewICer 知识库首页"><span class="brand-mark" aria-hidden="true"></span>NewICer<span class="brand-suffix">知识库</span></a>
+    <form class="search" role="search" id="search-form">
+      <label class="visually-hidden" for="search">搜索专题、知识点和笔记</label>
+      <span class="search-icon" aria-hidden="true"></span>
+      <input type="search" id="search" placeholder="搜索专题、知识点和笔记" maxlength="200" autocomplete="off">
+    </form>
+    <div class="bar-actions">
+      <a class="nav-link" href="#records">我的记录</a>
+      <button class="button primary" type="button" data-new>＋ 新增<span class="wide">记录</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav aria-label="知识库目录">
+        <a href="#home" class="side-link" id="home-link">专题地图</a>
+        <p class="nav-label">知识领域</p>
+        <div id="domain-nav"></div>
+      </nav>
+      <a class="repo-link" href="https://github.com/Futuresxy/NewICer-engineer">GitHub 仓库</a>
+    </aside>
+    <main id="main" tabindex="-1">
+      <p>正在加载知识库…</p>
+    </main>
+  </div>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="record-form">
+      <header class="dialog-header">
+        <h2 id="editor-title">新增记录</h2>
+        <button class="icon-button" type="button" data-close="editor" aria-label="关闭编辑器">×</button>
+      </header>
+      <div class="form-grid">
+        <label>类型
+          <select name="kind"><option value="note">学习笔记</option><option value="draft">知识点草稿</option></select>
+        </label>
+        <label>所属专题<select name="topic" required></select></label>
+      </div>
+      <label>标题<input name="title" required maxlength="120"></label>
+      <label>正文 <span class="field-hint">支持 Markdown</span><textarea name="body" required rows="8" maxlength="100000"></textarea></label>
+      <fieldset id="draft-fields" hidden>
+        <legend>核实资料</legend>
+        <label>适用范围<input name="scope" maxlength="500" placeholder="例如规范版本、硬件、软件或实验条件"></label>
+        <label>来源 <span class="field-hint">每行填写链接和定位，中间用空格分隔</span>
+          <textarea name="sources" rows="3" maxlength="8000" placeholder="https://example.com/spec 第 3.2 节"></textarea>
+        </label>
+      </fieldset>
+      <p class="form-error" id="editor-error" role="alert"></p>
+      <footer class="dialog-actions">
+        <button class="button" type="button" data-close="editor">取消</button>
+        <button class="button primary" type="submit">保存到浏览器</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="publish" aria-labelledby="publish-title">
+    <form id="publish-form">
+      <header class="dialog-header">
+        <h2 id="publish-title">准备提交知识点</h2>
+        <button class="icon-button" type="button" data-close="publish" aria-label="关闭提交窗口">×</button>
+      </header>
+      <p class="muted">请核对适用范围和来源。生成文件后，可在 GitHub 提交到公开知识库。</p>
+      <label>文件名<input name="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="例如 attention-kv-cache"></label>
+      <label class="check-line"><input name="confirmed" type="checkbox" required>我已核实正文、适用范围与来源。</label>
+      <p class="form-error" id="publish-error" role="alert"></p>
+      <button class="button primary" type="submit">生成 Markdown</button>
+      <section id="publish-output" hidden>
+        <p>在 GitHub 新建文件，将下方路径粘贴到 Name your file，再粘贴 Markdown 正文。</p>
+        <label for="publish-path">仓库内路径</label>
+        <div class="copy-field"><input id="publish-path" readonly><button type="button" class="button" data-copy="publish-path" aria-label="复制路径">复制</button></div>
+        <label for="publish-text">文件内容</label>
+        <div class="copy-field"><textarea id="publish-text" rows="7" readonly></textarea><button type="button" class="button" data-copy="publish-text" aria-label="复制 Markdown">复制</button></div>
+        <div class="dialog-actions">
+          <button class="button" type="button" id="download-entry">下载文件</button>
+          <a class="button primary" id="github-new" target="_blank" rel="noopener noreferrer">在 GitHub 新建</a>
+        </div>
+      </section>
+    </form>
+  </dialog>
+
+  <dialog id="remove" aria-labelledby="remove-title">
+    <form method="dialog">
+      <h2 id="remove-title">删除这条记录？</h2>
+      <p id="remove-name"></p>
+      <footer class="dialog-actions">
+        <button class="button" value="cancel" autofocus>取消</button>
+        <button class="button danger" value="delete">删除</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <noscript>请启用 JavaScript 以浏览专题和编辑学习笔记。</noscript>
+</body>
+</html>

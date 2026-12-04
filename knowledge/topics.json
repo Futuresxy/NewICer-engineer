@@ -1,0 +1,79 @@
+[
+  {
+    "id": "models", "name": "模型与系统", "description": "从模型结构到训练、推理与集群并行。",
+    "topics": [
+      {"id":"structures","name":"常见模型结构","scope":"CNN、RNN、Transformer、MoE 与扩散模型","related":["architecture/compute"]},
+      {"id":"parallelism","name":"并行技术","scope":"数据、张量、流水线、专家与序列并行","related":["architecture/noc"]},
+      {"id":"inference","name":"大模型推理","scope":"Prefill、Decode、KV Cache、批处理与服务调度","related":["architecture/cache","architecture/system-scheduling"]},
+      {"id":"training","name":"大模型训练","scope":"反向传播、优化器状态、混合精度、重计算与分布式训练","related":["models/parallelism"]}
+    ]
+  },
+  {
+    "id": "architecture", "name": "芯片架构", "description": "沿处理器类型、Core 与 SoC 三个视角组织。",
+    "topics": [
+      {"id":"cpu","group":"处理器类型","name":"CPU","scope":"ISA、流水线、分支预测、乱序执行与多核"},
+      {"id":"npu","group":"处理器类型","name":"NPU","scope":"算子映射、脉动阵列、数据流与片上缓冲","related":["architecture/compute"]},
+      {"id":"gpu","group":"处理器类型","name":"GPU","scope":"SIMT、线程组织、Warp 调度与 Tensor Core","related":["architecture/cache","architecture/compute"]},
+      {"id":"core","group":"Core 微架构","name":"Core 微架构","scope":"取指、译码、发射、执行、访存与退休"},
+      {"id":"cache","group":"Core 微架构","name":"Cache 与一致性","scope":"缓存层次、替换策略、一致性、预取与地址转换","related":["memory/sram"]},
+      {"id":"compute","group":"Core 微架构","name":"计算单元与数据通路","scope":"标量、向量、矩阵计算、数值格式、流水线与供数"},
+      {"id":"soc","group":"SoC 与系统集成","name":"SoC 集成","scope":"IP 集成、地址映射、中断、DMA、时钟复位与电源域","related":["frontend/rtl"]},
+      {"id":"noc","group":"SoC 与系统集成","name":"NoC 与片上互连","scope":"拓扑、路由、仲裁、流控、虚通道与 QoS"},
+      {"id":"system-scheduling","group":"SoC 与系统集成","name":"SoC 调度算法","scope":"任务分配、优先级、公平性、实时性与异构资源调度"}
+    ]
+  },
+  {
+    "id": "frontend", "name": "IC 前端", "description": "从规格和 RTL 实现到功能验证。",
+    "topics": [
+      {"id":"rtl","name":"数字逻辑与 RTL 设计","scope":"微架构规格、同步电路、FSM、接口协议与低功耗设计"},
+      {"id":"functional-verification","name":"功能验证","scope":"验证计划、仿真、UVM、断言、参考模型与覆盖率"},
+      {"id":"formal-cdc","name":"形式验证与 CDC/RDC","scope":"属性验证、等价性、跨时钟域与跨复位域检查"},
+      {"id":"dft","name":"可测试性设计（DFT）","scope":"扫描链、ATPG、MBIST 与前后端接口","related":["backend/synthesis"]}
+    ]
+  },
+  {
+    "id": "backend", "name": "IC 后端", "description": "从综合、布局布线到物理验证与签核。",
+    "topics": [
+      {"id":"synthesis","name":"逻辑综合","scope":"约束、工艺映射、网表、PPA 与等价性检查"},
+      {"id":"implementation","name":"布局布线与 ICC / ICC2","scope":"Floorplan、Placement、CTS、Routing、ECO 与版图查看"},
+      {"id":"timing","name":"静态时序分析与时序收敛","scope":"SDC、时序路径、MCMM、OCV 与寄生参数提取"},
+      {"id":"layout-signoff","name":"版图与物理签核","scope":"版图编辑、DRC、LVS、EM/IR 与 GDSII/OASIS","related":["process/beol"]}
+    ]
+  },
+  {
+    "id": "process", "name": "半导体工艺", "description": "器件制造、互连形成和工艺集成。",
+    "topics": [
+      {"id":"devices","name":"器件结构与工艺节点","scope":"平面 CMOS、FinFET、GAA、工艺平台与 PDK","related":["materials/semiconductors"]},
+      {"id":"unit-process","name":"工艺模块","scope":"光刻、刻蚀、沉积、掺杂、热处理与 CMP"},
+      {"id":"beol","name":"FEOL、MOL 与 BEOL","scope":"器件、接触与金属互连的工艺集成","related":["materials/interconnects"]},
+      {"id":"yield","name":"良率与工艺可靠性","scope":"缺陷控制、工艺变异、良率分析及可靠性表征"}
+    ]
+  },
+  {
+    "id": "materials", "name": "半导体材料", "description": "从衬底、介质和金属到封装用材。",
+    "topics": [
+      {"id":"semiconductors","name":"半导体与衬底","scope":"Si、SOI、SiGe、SiC、GaN 与晶圆材料"},
+      {"id":"dielectrics","name":"介质与薄膜","scope":"栅介质、High-k、Low-k、钝化与材料表征"},
+      {"id":"interconnects","name":"导体与互连材料","scope":"金属互连、阻挡层、扩散与电迁移"},
+      {"id":"package-materials","name":"封装与热界面材料","scope":"基板、焊料、底填、模封与热界面材料","related":["packaging/reliability"]}
+    ]
+  },
+  {
+    "id": "memory", "name": "存储介质", "description": "按存储单元和介质组织，覆盖易失与非易失存储。",
+    "topics": [
+      {"id":"sram","name":"SRAM 与片上存储","scope":"位单元、阵列、读写电路、编译器与可靠性","related":["architecture/cache"]},
+      {"id":"dram","name":"DRAM、DDR 与 HBM","scope":"DRAM 单元、Bank、刷新、接口、控制器与堆叠","related":["packaging/chiplets"]},
+      {"id":"flash","name":"Flash 与持久存储","scope":"NOR、NAND、3D NAND、擦写寿命、ECC 与 FTL"},
+      {"id":"emerging","name":"新型非易失存储","scope":"MRAM、ReRAM、PCM 与 FeRAM"}
+    ]
+  },
+  {
+    "id": "packaging", "name": "封装与集成", "description": "从单芯片封装延伸到异构集成。",
+    "topics": [
+      {"id":"basics","name":"封装结构与制程","scope":"引线键合、倒装、WLP、Fan-out 与基板"},
+      {"id":"chiplets","name":"Chiplet 与 2.5D/3D 集成","scope":"中介层、RDL、TSV、混合键合与堆叠","related":["memory/dram"]},
+      {"id":"interfaces","name":"Die-to-Die 互连接口","scope":"物理链路、协议、带宽、延迟与能效","related":["architecture/noc"]},
+      {"id":"reliability","name":"热、信号完整性与封装可靠性","scope":"散热路径、热机械应力、SI/PI、封装测试与失效分析","related":["materials/package-materials"]}
+    ]
+  }
+]
